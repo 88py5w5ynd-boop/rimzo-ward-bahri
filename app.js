@@ -91,7 +91,7 @@ $('#occasions').innerHTML = ['عيد ميلاد','خطوبة','زفاف','تخر
 
 /* ---------- السلة ---------- */
 const drawer = $('#cart'), overlay = $('#overlay');
-function openCart(){ drawer.classList.add('open'); drawer.setAttribute('aria-hidden','false'); overlay.hidden=false; document.body.style.overflow='hidden'; }
+function openCart(){ document.querySelectorAll('.toast').forEach(t=>t.classList.remove('show')); drawer.classList.add('open'); drawer.setAttribute('aria-hidden','false'); overlay.hidden=false; document.body.style.overflow='hidden'; }
 function closeCart(){ drawer.classList.remove('open'); drawer.setAttribute('aria-hidden','true'); overlay.hidden=true; document.body.style.overflow=''; }
 $('#cartOpen').addEventListener('click', openCart);
 $('#cartClose').addEventListener('click', closeCart);
