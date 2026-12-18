@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ورد بحري — ورد وهدايا من إسكندرية</title>
+<meta name="description" content="ورد بحري: بوكيهات ورد طازة، شوكولاتة وهدايا صغيرة من إسكندرية. توصيل في نفس اليوم، وتغليف هدية مجاني. اطلب على واتساب.">
+<meta name="theme-color" content="#1a0f14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%231a0f14'/%3E%3Cpath d='M16 7c3 2.6 5 4.6 5 7a5 5 0 0 1-10 0c0-2.4 2-4.4 5-7z' fill='%23e0607e'/%3E%3Cpath d='M16 15v12' stroke='%235f8f5a' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#top" aria-label="ورد بحري">
+    <svg class="brandMark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 6c3.4 2.9 5.6 5.2 5.6 7.9a5.6 5.6 0 0 1-11.2 0C10.4 11.2 12.6 8.9 16 6z" fill="currentColor"/><path d="M16 15.5V28" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M16 21c-2.6-.2-4.4-1.6-5-3.6 2.6-.2 4.4 1.2 5 3.6zm0 3.4c2.6-.2 4.4-1.6 5-3.6-2.6-.2-4.4 1.2-5 3.6z" fill="currentColor" opacity=".55"/></svg>
+    <span class="brandName">ورد بحري</span>
+  </a>
+  <nav class="nav" aria-label="التنقل">
+    <a href="#shop">البوكيهات</a>
+    <a href="#offers">العروض</a>
+    <a href="#story">حكايتنا</a>
+    <a href="#delivery">التوصيل</a>
+  </nav>
+  <button class="cartBtn" id="cartOpen" type="button" aria-label="سلة الطلب">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1.2 12.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 7a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    <span class="cartCount" id="cartCount">0</span>
+  </button>
+</header>
+
+<div class="heroWrap" id="heroWrap">
+  <div class="stage" id="stage">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="fallback" id="fallback" hidden aria-hidden="true">
+      <svg viewBox="0 0 400 460" role="img" aria-label="بوكيه ورد">
+        <defs>
+          <radialGradient id="gRose" cx="50%" cy="40%"><stop offset="0" stop-color="#ff9db0"/><stop offset="1" stop-color="#a81f45"/></radialGradient>
+          <linearGradient id="gWrap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e3d2"/><stop offset="1" stop-color="#d9bfa6"/></linearGradient>
+        </defs>
+        <path d="M200 470c-40-70-70-150-64-210 6-62 44-96 64-96s58 34 64 96c6 60-24 140-64 210z" fill="url(#gWrap)" opacity=".95"/>
+        <g stroke="#4f7a4a" stroke-width="5" fill="none" stroke-linecap="round">
+          <path d="M200 430V250"/><path d="M200 380c-30-40-46-60-52-86"/><path d="M200 380c30-40 46-60 52-86"/><path d="M200 340c-16-34-24-58-26-84"/><path d="M200 340c16-34 24-58 26-84"/>
+        </g>
+        <g>
+          <circle cx="200" cy="196" r="52" fill="url(#gRose)"/><circle cx="200" cy="196" r="30" fill="#c92b52"/><circle cx="200" cy="196" r="13" fill="#8f1636"/>
+          <circle cx="140" cy="248" r="38" fill="url(#gRose)"/><circle cx="140" cy="248" r="20" fill="#c92b52"/>
+          <circle cx="262" cy="246" r="38" fill="url(#gRose)"/><circle cx="262" cy="246" r="20" fill="#c92b52"/>
+          <circle cx="172" cy="290" r="30" fill="#e88ba1"/><circle cx="230" cy="292" r="30" fill="#e88ba1"/>
+          <ellipse cx="130" cy="330" rx="26" ry="13" fill="#5c8a55" transform="rotate(-25 130 330)"/>
+          <ellipse cx="272" cy="330" rx="26" ry="13" fill="#5c8a55" transform="rotate(25 272 330)"/>
+        </g>
+        <path d="M148 388h104l-10 30a10 10 0 0 1-9 7h-66a10 10 0 0 1-9-7z" fill="#c92b52"/>
+      </svg>
+    </div>
+    <div class="glow" aria-hidden="true"></div>
+  </div>
+
+  <div class="heroText" id="heroText">
+    <p class="eyebrow">ورد وهدايا — إسكندرية</p>
+    <h1>ورد بحري</h1>
+    <p class="heroSub">بوكيهات ورد طازة بتتلف بإيدينا، شوكولاتة، وهدايا صغيرة… توصلك في نفس اليوم جوه إسكندرية.</p>
+    <div class="heroActions">
+      <a class="btn btnPrimary" id="heroWa" href="#" target="_blank" rel="noopener">اطلب على واتساب</a>
+      <a class="btn btnGhost" href="#shop">شوف البوكيهات</a>
+    </div>
+  </div>
+
+  <div class="scrollHint" id="scrollHint" aria-hidden="true">
+    <span>انزل لتحت والبوكيه بيتكوّن</span>
+    <svg viewBox="0 0 24 24"><path d="M12 4v14m0 0-5-5m5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+  </div>
+</div>
+
+<main>
+  <section class="strip" aria-label="مميزات">
+    <div class="wrap stripRow">
+      <div class="stripItem"><span class="dot"></span> توصيل في نفس اليوم</div>
+      <div class="stripItem"><span class="dot"></span> ورد طازة بيتوصل كل يوم</div>
+      <div class="stripItem"><span class="dot"></span> تغليف هدية وكارت مجانًا</div>
+      <div class="stripItem"><span class="dot"></span> الدفع عند الاستلام</div>
+    </div>
+  </section>
+
+  <section id="shop" class="section">
+    <div class="wrap">
+      <div class="secHead">
+        <h2>البوكيهات والهدايا</h2>
+        <p>اختار اللي يعجبك، ضيفه للسلة، وابعت الطلب على واتساب.</p>
+      </div>
+      <div class="chips" id="catChips" role="tablist" aria-label="الأقسام"></div>
+      <div id="shopBody"></div>
+    </div>
+  </section>
+
+  <section id="offers" class="section sectionTint">
+    <div class="wrap">
+      <div class="secHead">
+        <h2>عروض الشهر</h2>
+        <p>العروض بتتخصم لوحدها في السلة.</p>
+      </div>
+      <div class="offers" id="offersList"></div>
+    </div>
+  </section>
+
+  <section id="story" class="section">
+    <div class="wrap storyWrap">
+      <div class="storyText">
+        <h2>حكايتنا من بحري</h2>
+        <p>بدأنا بشنطة ورد وترابيزة صغيرة في بحري. كل بوكيه عندنا بيتلف بإيد واحدة: بنختار الورد الصبح، بنقص الساق، وبنلفّه بورق كرافت وشريطة حرير.</p>
+        <p>مفيش ورد بياتو عندنا. اللي مش طازة بيتشال، واللي بيتبعت لازم يوصلك واقف ومفتوح.</p>
+        <p class="sign">— فريق ورد بحري</p>
+      </div>
+      <ul class="storyList">
+        <li><strong>بنجهّز في نفس اليوم</strong><span>الطلب اللي بييجي قبل ٦ المغرب بيتوصّل نفس اليوم.</span></li>
+        <li><strong>تغليف على ذوقك</strong><span>كرافت، حرير، أو بوكس هدية — من غير زيادة.</span></li>
+        <li><strong>كارت بخط إيد</strong><span>اكتب اللي عايزه في رسالة الواتساب وإحنا نكتبه.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section sectionTint" aria-label="المناسبات">
+    <div class="wrap">
+      <div class="secHead"><h2>لكل مناسبة</h2><p>عيد ميلاد، خطوبة، تخرج، عيد الأم، سبوع، أو اعتذار صغير.</p></div>
+      <div class="occasions" id="occasions"></div>
+    </div>
+  </section>
+
+  <section id="delivery" class="section">
+    <div class="wrap deliverWrap">
+      <div>
+        <h2>التوصيل في إسكندرية</h2>
+        <p class="muted">بنوصّل كل يوم من ١٠ الصبح لـ ١١ بالليل. الطلب المستعجل بيتنسّق على الواتساب.</p>
+        <div class="areas">
+          <span>بحري</span><span>المنتزه</span><span>سيدي جابر</span><span>سبورتنج</span><span>كليوباترا</span><span>سموحة</span><span>محرم بك</span><span>العجمي</span><span>المندرة</span><span>الشاطبي</span>
+        </div>
+      </div>
+      <div class="contactCard">
+        <h3>كلمنا</h3>
+        <p class="phone" id="phoneText">0100 0000 0000</p>
+        <p class="muted small">واتساب — من ١٠ الصبح لـ ١١ بالليل</p>
+        <a class="btn btnPrimary" id="contactWa" href="#" target="_blank" rel="noopener">افتح واتساب</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ctaSection">
+    <div class="wrap ctaCard">
+      <h2>عايز بوكيه دلوقتي؟</h2>
+      <p>ابعتلنا المناسبة واللون اللي بتحبه، وإحنا نجهزه ونبعتهولك.</p>
+      <a class="btn btnPrimary btnBig" id="ctaWa" href="#" target="_blank" rel="noopener">اطلب على واتساب</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footerRow">
+    <div>
+      <div class="brand brandFooter">
+        <svg class="brandMark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 6c3.4 2.9 5.6 5.2 5.6 7.9a5.6 5.6 0 0 1-11.2 0C10.4 11.2 12.6 8.9 16 6z" fill="currentColor"/><path d="M16 15.5V28" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span class="brandName">ورد بحري</span>
+      </div>
+      <p class="muted small">ورد وهدايا من إسكندرية — بوكيهات، شوكولاتة، وهدايا صغيرة.</p>
+    </div>
+    <div class="footerLinks">
+      <a href="#shop">البوكيهات</a>
+      <a href="#offers">العروض</a>
+      <a href="#delivery">التوصيل</a>
+      <a href="admin.html" class="adminLink">لوحة الإدارة</a>
+    </div>
+  </div>
+  <div class="wrap footerNote">
+    <span>موقع ديمو — الأسعار والبيانات تجريبية للعرض.</span>
+    <span>© <span id="year"></span> ورد بحري</span>
+  </div>
+</footer>
+
+<div class="drawerOverlay" id="overlay" hidden></div>
+<aside class="drawer" id="cart" aria-hidden="true" aria-label="سلة الطلب">
+  <div class="drawerHead">
+    <h2>سلة الطلب</h2>
+    <button class="iconBtn" id="cartClose" type="button" aria-label="قفل السلة">✕</button>
+  </div>
+  <div class="drawerBody" id="cartBody"></div>
+  <div class="drawerFoot" id="cartFoot"></div>
+</aside>
+
+<a class="fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="اطلب على واتساب">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.8 8.6c.3-.6.7-.6 1-.6h.5c.2 0 .4 0 .6.5l.7 1.6c.1.2 0 .4-.1.6l-.4.5c-.1.1-.2.3-.1.5.4.7 1.4 1.7 2.1 2 .2.1.4.1.5 0l.5-.5c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5 0 .9-.6 1.7-1.3 1.8-1.6.3-4-1-5.4-2.6-1-1.1-1.7-2.5-1.7-3.5 0-.6.1-1.1.4-1.5z" fill="currentColor"/></svg>
+</a>
+
+<script type="module" src="app.js?v=1"></script>
+<script type="module" src="scene.js?v=1"></script>
+</body>
+</html>

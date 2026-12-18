@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة الإدارة — ورد بحري</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231a0f14'/%3E%3Cpath d='M16 8c3 2.6 5 4.6 5 7a5 5 0 0 1-10 0c0-2.4 2-4.4 5-7z' fill='%23e0607e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css?v=1">
+<style>
+  body.admin{background:#f6efe9}
+  .gate{min-height:100svh; display:grid; place-items:center; padding:24px; background:radial-gradient(120% 90% at 70% 10%,#3a1b25,#1a0f14 65%)}
+  .gateCard{width:100%; max-width:380px; background:#fff; border-radius:22px; padding:28px 24px; box-shadow:0 30px 60px -30px rgba(0,0,0,.6); display:grid; gap:12px}
+  .gateCard h1{font-size:1.4rem}
+  .gateCard p{font-size:.85rem; color:var(--muted)}
+  .field{display:grid; gap:6px}
+  .field label{font-size:.85rem; font-weight:700}
+  .field input,.field select,.field textarea{
+    width:100%; padding:11px 13px; border:1px solid var(--line); border-radius:12px; font-family:inherit; font-size:.95rem; background:#fff; color:var(--text)
+  }
+  .field textarea{min-height:84px; resize:vertical}
+  .field .hint{font-size:.75rem; color:var(--muted)}
+  .aTop{position:sticky; top:0; z-index:20; background:#fff; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:10px; padding:12px 16px}
+  .aBrand{font-weight:900; font-size:1rem}
+  .aBrand small{display:block; font-weight:600; font-size:.72rem; color:var(--muted)}
+  .aTopActions{margin-inline-start:auto; display:flex; gap:8px; align-items:center}
+  .aTopActions a,.aTopActions button{
+    font-size:.82rem; font-weight:700; padding:8px 14px; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--text); cursor:pointer
+  }
+  .aTabs{display:flex; gap:6px; overflow-x:auto; padding:10px 14px; background:#fff; border-bottom:1px solid var(--line); position:sticky; top:57px; z-index:19; scrollbar-width:none}
+  .aTabs::-webkit-scrollbar{display:none}
+  .aTabs button{
+    flex:0 0 auto; padding:8px 16px; border-radius:999px; border:1px solid var(--line); background:#faf5f1;
+    font-weight:800; font-size:.85rem; cursor:pointer; color:var(--text)
+  }
+  .aTabs button.on{background:var(--ink); color:#fff; border-color:var(--ink)}
+  .aMain{padding:16px 14px 80px; max-width:900px; margin:0 auto}
+  .panel{display:none}
+  .panel.on{display:block}
+  .panelHead{display:flex; align-items:center; gap:10px; margin-bottom:14px}
+  .panelHead h2{font-size:1.15rem; margin-inline-end:auto}
+  .panelHead .btn{padding:9px 16px; font-size:.85rem}
+  .aList{display:grid; gap:10px}
+  .row{
+    display:grid; grid-template-columns:52px 1fr auto; gap:10px; align-items:center;
+    background:#fff; border:1px solid var(--line); border-radius:14px; padding:10px
+  }
+  .rowThumb{width:52px; height:52px; border-radius:10px; overflow:hidden; background:linear-gradient(140deg,var(--rose2),var(--rose)); display:grid; place-items:center; color:#fff; font-weight:900}
+  .rowThumb img{width:100%; height:100%; object-fit:cover}
+  .rowMain strong{font-size:.92rem; display:block}
+  .rowMain span{font-size:.78rem; color:var(--muted)}
+  .rowActions{display:flex; gap:4px; flex-wrap:wrap; justify-content:flex-end}
+  .mini{
+    width:32px; height:32px; border-radius:9px; border:1px solid var(--line); background:#fff; cursor:pointer;
+    font-size:.9rem; display:grid; place-items:center; line-height:1
+  }
+  .mini.danger{color:#b3261e; border-color:#f0d3d0; background:#fff5f4}
+  .mini:disabled{opacity:.35; cursor:default}
+  .emptyState{background:#fff; border:1px dashed var(--line); border-radius:14px; padding:26px; text-align:center; color:var(--muted); font-size:.9rem}
+  .modal{position:fixed; inset:0; background:rgba(20,10,14,.55); z-index:60; display:grid; place-items:center; padding:14px; overflow-y:auto}
+  .modal[hidden]{display:none}
+  .modalCard{background:#fff; border-radius:18px; width:100%; max-width:520px; padding:18px; display:grid; gap:12px; max-height:92svh; overflow-y:auto}
+  .modalCard h3{font-size:1.05rem}
+  .modalRow{display:grid; gap:10px; grid-template-columns:1fr 1fr}
+  @media(max-width:520px){ .modalRow{grid-template-columns:1fr} }
+  .modalActions{display:flex; gap:8px; justify-content:flex-start; margin-top:4px}
+  .thumbPreview{width:100%; aspect-ratio:4/3; border-radius:12px; overflow:hidden; background:#f3e8df; display:grid; place-items:center; color:var(--muted); font-size:.8rem}
+  .thumbPreview img{width:100%; height:100%; object-fit:cover}
+  .pill{display:inline-block; font-size:.7rem; font-weight:800; padding:2px 8px; border-radius:999px; background:#eef6ee; color:#2f6b33}
+  .pill.off{background:#f3eeee; color:#8a6b6b}
+  .warn{background:#fff6e5; border:1px solid #f0dcb4; color:#7a5a10; padding:10px 12px; border-radius:12px; font-size:.82rem}
+  .saveBar{position:fixed; inset:auto 0 0 0; padding:10px 14px calc(10px + env(safe-area-inset-bottom)); background:#fff; border-top:1px solid var(--line); display:flex; gap:8px; justify-content:center; z-index:18}
+  .saveBar .btn{padding:11px 26px}
+  .toast{position:fixed; bottom:76px; inset-inline-start:50%; transform:translateX(-50%) translateY(10px); background:var(--ink); color:#fff; padding:10px 18px; border-radius:999px; font-size:.85rem; font-weight:700; opacity:0; transition:.25s; z-index:80}
+  .toast.show{opacity:1; transform:translateX(-50%)}
+  .fileBtn{display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border:1px dashed var(--rose2); border-radius:12px; background:#fff; font-weight:700; font-size:.85rem; cursor:pointer; color:var(--rose)}
+  .fileBtn input{display:none}
+</style>
+</head>
+<body class="admin">
+
+<div class="gate" id="gate">
+  <form class="gateCard" id="loginForm">
+    <h1>لوحة إدارة ورد بحري</h1>
+    <p>الدخول لصاحب المحل بس. كلمة السر بتتحفظ على الجهاز ده.</p>
+    <div class="field">
+      <label for="pass">كلمة السر</label>
+      <input id="pass" type="password" autocomplete="current-password" placeholder="••••" required>
+      <span class="hint">كلمة السر الافتراضية في الديمو: <strong>1234</strong> — غيّرها من الإعدادات.</span>
+    </div>
+    <button class="btn btnPrimary" type="submit">دخول</button>
+    <a href="index.html" style="font-size:.82rem; color:var(--muted); text-align:center">رجوع للموقع</a>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header class="aTop">
+    <div class="aBrand">لوحة الإدارة<small>ورد بحري — إسكندرية</small></div>
+    <div class="aTopActions">
+      <a href="index.html" target="_blank" rel="noopener">الموقع</a>
+      <button id="logout" type="button">خروج</button>
+    </div>
+  </header>
+
+  <nav class="aTabs" id="tabs">
+    <button class="on" data-tab="products" type="button">المنتجات</button>
+    <button data-tab="cats" type="button">الأقسام</button>
+    <button data-tab="offers" type="button">العروض</button>
+    <button data-tab="settings" type="button">الإعدادات</button>
+    <button data-tab="backup" type="button">نسخة احتياطية</button>
+  </nav>
+
+  <main class="aMain">
+    <section class="panel on" data-panel="products">
+      <div class="panelHead">
+        <h2>المنتجات</h2>
+        <button class="btn btnPrimary" id="addProduct" type="button">+ منتج</button>
+      </div>
+      <div id="productList" class="aList"></div>
+    </section>
+
+    <section class="panel" data-panel="cats">
+      <div class="panelHead">
+        <h2>الأقسام</h2>
+        <button class="btn btnPrimary" id="addCat" type="button">+ قسم</button>
+      </div>
+      <div id="catList" class="aList"></div>
+    </section>
+
+    <section class="panel" data-panel="offers">
+      <div class="panelHead">
+        <h2>العروض</h2>
+        <button class="btn btnPrimary" id="addOffer" type="button">+ عرض</button>
+      </div>
+      <div id="offerList" class="aList"></div>
+    </section>
+
+    <section class="panel" data-panel="settings">
+      <div class="panelHead"><h2>إعدادات المتجر</h2></div>
+      <form id="settingsForm" class="aList">
+        <div class="field"><label for="sBrand">اسم البراند</label><input id="sBrand" required></div>
+        <div class="field"><label for="sTag">الوصف القصير</label><input id="sTag"></div>
+        <div class="field"><label for="sPhone">رقم واتساب (بصيغة دولية بدون +)</label><input id="sPhone" dir="ltr" placeholder="201000000000"><span class="hint">مثال للديمو: 201000000000 — بيتحوّل لـ 0100 0000 0000.</span></div>
+        <div class="field"><label for="sPhoneText">الرقم اللي يظهر للعميل</label><input id="sPhoneText" dir="ltr" placeholder="0100 0000 0000"></div>
+        <div class="field"><label for="sHours">مواعيد العمل</label><input id="sHours"></div>
+        <div class="field"><label for="sNote">ملاحظة تحت السلة</label><textarea id="sNote"></textarea></div>
+        <button class="btn btnPrimary" type="submit" style="justify-self:start">حفظ الإعدادات</button>
+      </form>
+      <div class="panelHead" style="margin-top:26px"><h2>كلمة سر اللوحة</h2></div>
+      <form id="passForm" class="aList">
+        <div class="field"><label for="pNew">كلمة سر جديدة</label><input id="pNew" type="password" minlength="4" required><span class="hint">٤ حروف على الأقل.</span></div>
+        <button class="btn btnPrimary" type="submit" style="justify-self:start">تغيير كلمة السر</button>
+      </form>
+    </section>
+
+    <section class="panel" data-panel="backup">
+      <div class="panelHead"><h2>نسخة احتياطية</h2></div>
+      <div class="aList">
+        <div class="warn">البيانات محفوظة على المتصفح بتاع الجهاز ده بس (localStorage). خد نسخة قبل أي تغيير كبير، أو لو هتفتح من جهاز تاني.</div>
+        <button class="btn btnPrimary" id="exportBtn" type="button" style="justify-self:start">تنزيل نسخة JSON</button>
+        <label class="fileBtn">استيراد ملف JSON<input type="file" id="importFile" accept="application/json,.json"></label>
+        <button class="btn" id="resetBtn" type="button" style="justify-self:start; border:1px solid #f0d3d0; color:#b3261e; background:#fff5f4">رجوع للبيانات الأصلية</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal" id="modal" hidden><div class="modalCard" id="modalCard"></div></div>
+<script type="module" src="admin.js?v=1"></script>
+</body>
+</html>
