@@ -273,8 +273,9 @@ function start(){
     panX = 0;
     if(aspect < 0.8){ scale = 0.72; z = 7.2; ty = 0.30; camY = 0.60; }
     else if(aspect < 1.25){ scale = 0.76; z = 6.8; ty = 0.34; camY = 0.66; }
-    else { scale = 0.72; z = 6.4; ty = 0.32; camY = 0.62; }
+    else { scale = 0.72; z = 6.4; ty = 0.40; camY = 0.70; }
 
+    if(h < 780) scale *= 0.86;
     bouquet.scale.setScalar(scale);
     target.set(panX, ty, 0);
     camera.position.z = z;

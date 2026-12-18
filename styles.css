@@ -103,6 +103,13 @@ p{margin:0}
 .scrollHint svg{width:22px; height:22px; animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0); opacity:.75}50%{transform:translateY(6px); opacity:1}}
 
+@media(max-height:780px){
+  .heroText{padding-top:56px}
+  .heroText h1{font-size:clamp(2.2rem, 6.4vw, 4.4rem)}
+  .heroSub{margin-top:8px}
+  .heroActions{margin-top:14px}
+}
+
 /* ---------- strip ---------- */
 .strip{background:var(--ink2); color:#f7e9ee; border-top:1px solid rgba(255,255,255,.06)}
 .stripRow{display:flex; flex-wrap:wrap; gap:10px 26px; justify-content:center; padding:16px 20px; font-size:.85rem; font-weight:600}
