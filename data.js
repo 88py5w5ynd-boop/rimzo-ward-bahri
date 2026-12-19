@@ -3,7 +3,7 @@
 export const STORE_KEY = 'rimzo.ward.store.v1';
 export const CART_KEY  = 'rimzo.ward.cart.v1';
 export const PASS_KEY  = 'rimzo.ward.pass.v1';
-export const DEFAULT_PASS = '1234';
+export const DEFAULT_PASS = 'admin123';
 export const DEMO_PHONE = '201000000000'; // 0100 0000 0000
 
 export function uid(prefix='p'){

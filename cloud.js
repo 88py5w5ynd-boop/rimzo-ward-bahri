@@ -100,6 +100,7 @@
   };
 
   /* ---------- شريط دخول صاحب المحل ---------- */
+  try { if (localStorage.getItem('rimzo.ward.pass.v1') === '1234') localStorage.removeItem('rimzo.ward.pass.v1'); } catch (e) {}
   var loggingIn = false, tried = {};
   function cloudLogin(pw) {
     if (!pw || loggingIn || tried[pw]) return;
