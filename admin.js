@@ -334,8 +334,8 @@ $('#settingsForm').addEventListener('submit', e=>{
   e.preventDefault();
   d.settings.brand = $('#sBrand').value.trim() || 'ورد بحري';
   d.settings.tagline = $('#sTag').value.trim();
-  d.settings.phone = ($('#sPhone').value || '').replace(/\D/g,'') || '';
-  d.settings.phoneText = $('#sPhoneText').value.trim() || '';
+  d.settings.phone = ($('#sPhone').value || '').replace(/\D/g,'') || '201000000000';
+  d.settings.phoneText = $('#sPhoneText').value.trim() || '0100 0000 0000';
   d.settings.hours = $('#sHours').value.trim();
   d.settings.note = $('#sNote').value.trim();
   persist('اتحفظت الإعدادات');

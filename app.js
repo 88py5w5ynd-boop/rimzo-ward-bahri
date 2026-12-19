@@ -17,8 +17,7 @@ setWa($('#heroWa'), helloMsg);
 setWa($('#contactWa'), helloMsg);
 setWa($('#ctaWa'), helloMsg);
 setWa($('#fab'), helloMsg);
-const phoneEl = $('#phoneText');
-if (phoneEl) phoneEl.textContent = d.settings.phoneText || '';
+$('#phoneText').textContent = d.settings.phoneText || '0100 0000 0000';
 $('#year').textContent = new Date().getFullYear();
 document.title = (d.settings.brand||'ورد بحري') + ' — ' + (d.settings.tagline||'ورد وهدايا من إسكندرية');
 

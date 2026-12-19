@@ -4,7 +4,7 @@ export const STORE_KEY = 'rimzo.ward.store.v1';
 export const CART_KEY  = 'rimzo.ward.cart.v1';
 export const PASS_KEY  = 'rimzo.ward.pass.v1';
 export const DEFAULT_PASS = '1234';
-export const DEMO_PHONE = ''; // 
+export const DEMO_PHONE = '201000000000'; // 0100 0000 0000
 
 export function uid(prefix='p'){
   return prefix + '-' + Math.random().toString(36).slice(2,8) + Date.now().toString(36).slice(-3);
@@ -41,7 +41,7 @@ export function defaultData(){
       brand:'ورد بحري',
       tagline:'ورد وهدايا من إسكندرية',
       phone:DEMO_PHONE,
-      phoneText:'',
+      phoneText:'0100 0000 0000',
       hours:'كل يوم من ١٠ الصبح لـ ١١ بالليل',
       note:'الطلب بيتبعت على واتساب، وبنأكد معاك التفاصيل والسعر قبل التجهيز.'
     },
