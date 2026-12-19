@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ورد بحري — ورد وهدايا في إسكندرية</title>
+<meta name="description" content="ورد بحري — بوكيهات ورد طازة وتوصيل في ساعتين داخل إسكندرية. ورد وهدايا من بحري.">
+<meta name="theme-color" content="#0f3b36">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230f3b36'/><text x='32' y='45' font-size='32' text-anchor='middle' fill='%23f3ede3' font-family='serif'>و</text></svg>">
+<link rel="preload" href="assets/fonts/almarai-400-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=1">
+</head>
+<body>
+
+<div class="announce" data-announce hidden></div>
+
+<header class="hdr" data-header>
+  <a class="logo" href="#top"><b data-edit="brand.name"></b><i></i></a>
+  <nav class="nav" data-nav aria-label="روابط">
+    <a href="#bouquets">البوكيهات</a>
+    <a href="#plans">الاشتراك</a>
+    <a href="#delivery">التوصيل</a>
+    <a href="#order">اطلب</a>
+  </nav>
+  <a class="hdr-tel" data-tel data-edit="brand.phone"></a>
+  <button class="navbtn" data-nav-toggle aria-label="القائمة" aria-expanded="false"><i></i><i></i></button>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <img class="hero-bg" data-img="brand.heroImg" alt="بوكيه ورد أبيض">
+    <div class="hero-veil"></div>
+    <div class="hero-in">
+      <p class="kicker rv" data-edit="brand.kicker"></p>
+      <h1 class="rv" data-edit="brand.heroTitle"></h1>
+      <p class="lead rv" data-edit="brand.heroLead"></p>
+      <div class="hero-cta rv">
+        <a class="btn" href="#order" data-edit="brand.cta"></a>
+        <a class="btn line" data-wa="السلام عليكم، عايز أطلب بوكيه">واتساب</a>
+      </div>
+    </div>
+    <div class="hero-foot"><span>توصيل من ٩ص لـ ١٢م</span><span class="dot"></span><span>إسكندرية</span></div>
+  </section>
+
+  <section class="strip" id="features"></section>
+
+  <section class="sec" id="bouquets">
+    <div class="sechead rv">
+      <p class="kicker">البوكيهات</p>
+      <h2>اختار بوكيه، وإحنا نوصله</h2>
+    </div>
+    <div class="rows" id="prod-rows"></div>
+  </section>
+
+  <section class="sec tint" id="plans">
+    <div class="sechead rv">
+      <p class="kicker">الاشتراك</p>
+      <h2>ورد بييجي لوحده كل أسبوع</h2>
+      <p class="secsub">بتدفع مرة، وإحنا بنبعت في نفس اليوم كل مرة. تقدر توقف في أي وقت.</p>
+    </div>
+    <div class="plans" id="plan-grid"></div>
+  </section>
+
+  <section class="about">
+    <div class="about-txt rv">
+      <p class="kicker">مين إحنا</p>
+      <h2 data-edit="brand.aboutTitle"></h2>
+      <div data-html="brand.aboutText"></div>
+      <a class="btn line" data-wa="السلام عليكم، عايز أسأل على ورد للمناسبة">كلمنا على واتساب</a>
+    </div>
+    <div class="about-img rv"><img data-img="brand.aboutImg" alt="ورد بحري"></div>
+  </section>
+
+  <section class="sec" id="delivery">
+    <div class="sechead rv">
+      <p class="kicker">التوصيل</p>
+      <h2>بنوصل فين وبكام</h2>
+    </div>
+    <div class="zones" id="zone-list"></div>
+    <p class="zones-note rv">التوصيل بيتم بعد تأكيد الطلب على واتساب. الطلبات بعد ١٠ بالليل بتتجهز تاني يوم الصبح.</p>
+  </section>
+
+  <section class="sec tint" id="faq">
+    <div class="sechead rv"><p class="kicker">أسئلة</p><h2>اللي بيتسأل كتير</h2></div>
+    <div class="faq" id="faq-list"></div>
+  </section>
+
+  <section class="sec order" id="order">
+    <div class="order-txt rv">
+      <p class="kicker">اطلب</p>
+      <h2>قولنا المناسبة والوقت</h2>
+      <p class="secsub">ابعت الطلب وهنرد بالسعر وميعاد التوصيل في دقايق.</p>
+      <ul class="contact">
+        <li><span>تليفون</span><a data-tel data-edit="brand.phone"></a></li>
+        <li><span>المحل</span><b data-edit="brand.address"></b></li>
+        <li><span>المواعيد</span><b data-edit="brand.hours"></b></li>
+      </ul>
+    </div>
+    <form class="order-form rv" data-order="طلب ورد — ورد بحري">
+      <label>الاسم<input name="الاسم" required></label>
+      <label>الموبايل<input name="الموبايل" inputmode="tel" required></label>
+      <label>البوكيه
+        <select name="البوكيه" id="prod-select"></select>
+      </label>
+      <label>وقت التوصيل<input name="وقت التوصيل" placeholder="مثال: النهارده ٧ بالليل"></label>
+      <label class="full">العنوان<input name="العنوان" placeholder="الشارع والمنطقة"></label>
+      <label class="full">الكارت مكتوب فيه إيه<textarea name="كلام الكارت" rows="2"></textarea></label>
+      <button class="btn wide" type="submit">ابعت الطلب على واتساب</button>
+    </form>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div><b data-edit="brand.name"></b><p data-edit="brand.tag"></p></div>
+    <div class="foot-links">
+      <a data-wa="السلام عليكم">واتساب</a><a data-tel>تليفون</a>
+      <a data-ig target="_blank" rel="noopener">انستجرام</a><a href="admin.html">إدارة الموقع</a>
+    </div>
+  </div>
+  <p class="copy">© <span data-year></span> <span data-edit="brand.name"></span></p>
+</footer>
+
+<a class="fab" data-wa="السلام عليكم، عايز أطلب بوكيه" aria-label="واتساب">
+  <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.5-5.8c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.2 0-.4 0-.5l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3A3 3 0 0 0 7.6 11a5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 1.9.6 2.3.6a2.7 2.7 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg>
+</a>
+
+<script src="assets/js/data.js?v=1"></script>
+<script src="assets/js/engine.js?v=1"></script>
+<script src="assets/js/app.js?v=1"></script>
+</body>
+</html>
