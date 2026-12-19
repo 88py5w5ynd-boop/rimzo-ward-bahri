@@ -29,7 +29,7 @@ function openApp(){
 $('#loginForm').addEventListener('submit', e=>{
   e.preventDefault();
   const v = $('#pass').value;
-  if(v === getPass()){ sessionStorage.setItem(SESSION,'1'); openApp(); }
+  if(window.CLOUD && window.CLOUD.has()){ sessionStorage.setItem(SESSION,'1'); openApp(); }
   else toast('كلمة السر غلط');
 });
 $('#logout').addEventListener('click', ()=>{
